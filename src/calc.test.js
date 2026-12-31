@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {areas,calculate,num,validateProject} from './calc.js';
+test('areas subtract openings and never go negative',()=>{assert.deepEqual(areas({length:4,width:3,height:2.5,openings:5}),{floor:12,ceiling:12,walls:30,gross:35});assert.equal(areas({length:1,width:1,height:1,openings:10}).walls,0)});
+test('material waste, discount then reserve, disabled rows',()=>{const p={waste:10,discount:10,reserve:5,rooms:[{length:4,width:3,height:2.5,openings:5,items:[{enabled:true,basis:'floor',kind:'material',price:100},{enabled:true,basis:'walls',kind:'work',price:10},{enabled:false,basis:'floor',price:999}]}]};const c=calculate(p);assert.equal(c.subtotal,1620);assert.equal(c.discount,162);assert.equal(c.reserve,72.9);assert.equal(c.total,1530.9)});
+test('Russian numbers and invalid values',()=>{assert.equal(num('1 234,56'),1234.56);assert.equal(num(-2),0);assert.equal(num('NaN'),0)});
+test('invalid project is rejected',()=>{assert.throws(()=>validateProject({version:2,rooms:[]}));assert.throws(()=>validateProject({version:1,rooms:[{items:[]}]}))});
